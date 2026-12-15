@@ -1,0 +1,16 @@
+banker.c
+best.c
+cscan.c
+disk.c
+fcfs.c
+fifo.c
+files.c
+first.c
+lru.c
+memory.c
+optimal.c
+process.c
+rr.c
+scan.c
+sjf.c
+worst.c
