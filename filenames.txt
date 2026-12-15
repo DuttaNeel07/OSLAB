@@ -1,16 +1,16 @@
-1files.c
-2process.c
-3fcfs.c
-3sjf.c
-3rr.c
-4banker.c
-5memory.c
-6fifo.c
-6lru.c
-6optimal.c
-7first.c
-7best.c
-7worst.c
-8disk.c
-8scan.c
-8cscan.c
+1files.c - Performs file and directory operations using Linux commands.
+2process.c - Demonstrates process creation, command execution, and child waiting using fork, exec, and waitpid.
+3fcfs.c - Simulates First Come First Served CPU scheduling and calculates waiting and turnaround times.
+3sjf.c - Simulates non-preemptive Shortest Job First CPU scheduling and calculates waiting and turnaround times.
+3rr.c - Simulates Round Robin CPU scheduling with arrival times and a user-defined time quantum.
+4banker.c - Uses the Banker's safety algorithm to find a safe process execution sequence.
+5memory.c - Allocates memory with mmap, stores and displays input, releases it with munmap, and reports Linux memory usage.
+6fifo.c - Simulates First In First Out page replacement and counts page faults.
+6lru.c - Simulates Least Recently Used page replacement and counts page faults.
+6optimal.c - Simulates Optimal page replacement using future page references and counts page faults.
+7first.c - Allocates each process to the first memory block with sufficient remaining space.
+7best.c - Allocates each process to the smallest memory block with sufficient remaining space.
+7worst.c - Allocates each process to the largest memory block with sufficient remaining space.
+8disk.c - Simulates First Come First Served disk scheduling and calculates total head movement.
+8scan.c - Simulates SCAN disk scheduling, moving right first and then reversing to service remaining requests.
+8cscan.c - Simulates C-SCAN disk scheduling, moving right and wrapping to cylinder zero for remaining requests.
