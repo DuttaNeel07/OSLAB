@@ -1,25 +1,22 @@
-/* Lab 7: first. */
 #include <stdio.h>
 
-int main(void)
+int main()
 {
    int b[20], p[20], i, j, nb, np;
 
     printf("Enter number of memory blocks: ");
-    if (scanf("%d", &nb) != 1) { fprintf(stderr, "Invalid input.\n"); return 1; }
-if (nb < 1 || nb > 20) { fprintf(stderr, "Count must be 1..20.\n"); return 1; }
+    scanf("%d", &nb);
 
     printf("Enter block sizes:\n");
     for(i = 0; i < nb; i++)
-       if (scanf("%d", &b[i]) != 1 || b[i] < 0 || b[i] > 1000000) { fprintf(stderr, "Invalid input.\n"); return 1; }
+       scanf("%d", &b[i]);
 
     printf("Enter number of processes: ");
-    if (scanf("%d", &np) != 1) { fprintf(stderr, "Invalid input.\n"); return 1; }
-if (np < 1 || np > 20) { fprintf(stderr, "Count must be 1..20.\n"); return 1; }
+    scanf("%d", &np);
 
     printf("Enter process sizes:\n");
     for(i = 0; i < np; i++)
-       if (scanf("%d", &p[i]) != 1 || p[i] < 0 || p[i] > 1000000) { fprintf(stderr, "Invalid input.\n"); return 1; }
+       scanf("%d", &p[i]);
 
     for(i = 0; i < np; i++)
     {

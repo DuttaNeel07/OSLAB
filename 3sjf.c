@@ -1,17 +1,15 @@
-/* Lab 3: sjf. */
 #include<stdio.h>
-int main(void)
+int main()
 {
 int bt[20],p[20],wt[20],tat[20],i,j,n,total=0,pos,temp;
 float avg_wt,avg_tat;
 printf("Enter number of process: ");
-if (scanf("%d",&n) != 1) { fprintf(stderr, "Invalid input.\n"); return 1; }
-if (n < 1 || n > 20) { fprintf(stderr, "Count must be 1..20.\n"); return 1; }
+scanf("%d",&n);
 printf("\nEnter Burst Time:\n");
 for(i=0;i<n;i++)
 {
 printf("p%d: ",i+1);
-if (scanf("%d",&bt[i]) != 1 || bt[i] < 0 || bt[i] > 1000000) { fprintf(stderr, "Invalid input.\n"); return 1; }
+scanf("%d",&bt[i]);
 p[i]=i+1;
 }
 for(i=0;i<n;i++)

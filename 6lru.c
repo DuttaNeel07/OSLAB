@@ -1,4 +1,3 @@
-/* Lab 6: lru. */
 #include<stdio.h>
 #include<limits.h>
 
@@ -16,7 +15,7 @@ void printFrame(int queue[], int occupied)
      printf("%d\t",queue[i]);
 }
 
-int main(void)
+int main()
 {
    int incomingStream[] = {7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1};
    int n = sizeof(incomingStream)/sizeof(incomingStream[0]);
@@ -43,7 +42,7 @@ int main(void)
      else{
 
        int max = INT_MIN;
-       int index = 0;
+       int index;
        for (int j = 0; j < frames; j++)
        {
           distance[j] = 0;

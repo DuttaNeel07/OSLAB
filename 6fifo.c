@@ -1,6 +1,5 @@
-/* Lab 6: fifo. */
 #include<stdio.h>
-int main(void)
+int main()
 {
    int incomingStream[] = {7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1};
    int pageFaults = 0;

@@ -1,23 +1,20 @@
-/* Lab 6: optimal. */
 #include <stdio.h>
 
-int main(void)
+int main()
 {
    int pages[20], frames[10];
    int n, f, i, j, k;
    int faults = 0, found, pos, farthest, next;
 
   printf("Enter number of pages: ");
-  if (scanf("%d", &n) != 1) { fprintf(stderr, "Invalid input.\n"); return 1; }
-if (n < 1 || n > 20) { fprintf(stderr, "Count must be 1..20.\n"); return 1; }
+  scanf("%d", &n);
 
   printf("Enter reference string: ");
   for(i = 0; i < n; i++)
-     if (scanf("%d", &pages[i]) != 1 || pages[i] < 0 || pages[i] > 1000000) { fprintf(stderr, "Invalid input.\n"); return 1; }
+     scanf("%d", &pages[i]);
 
   printf("Enter number of frames: ");
-  if (scanf("%d", &f) != 1) { fprintf(stderr, "Invalid input.\n"); return 1; }
-if (f < 1 || f > 10) { fprintf(stderr, "Frames must be 1..10.\n"); return 1; }
+  scanf("%d", &f);
 
   for(i = 0; i < f; i++)
      frames[i] = -1;

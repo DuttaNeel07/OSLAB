@@ -1,64 +1,151 @@
-/* Lab 1: file management using Linux commands, with literal argument passing. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include <sys/wait.h>
-#include <errno.h>
-static int line(const char *prompt, char *buf, size_t size)
+int main()
 {
-    printf("%s", prompt);
-    if (!fgets(buf, (int)size, stdin)) return 0;
-    size_t n = strcspn(buf, "\n");
-    if (buf[n] != '\n' && !feof(stdin)) {
-        int c; while ((c = getchar()) != '\n' && c != EOF) {}
-        fputs("Input too long.\n", stderr); return 0;
-    }
-    buf[n] = '\0'; return 1;
+   int choice;
+   char command[500];
+   while (1)
+   {
+      printf("\n===== Linux File Management =====\n");
+      printf("1. Display current directory (pwd)\n");
+      printf("2. List files and directories (ls)\n");
+      printf("3. Change directory (cd)\n");
+      printf("4. Create a new file and enter contents\n");
+      printf("5. Copy file (cp)\n");
+      printf("6. Move/Rename file (mv)\n");
+      printf("7. Display file contents (cat)\n");
+      printf("8. Remove file (rm)\n");
+      printf("9. Display message (echo)\n");
+      printf("10. Exit\n");
+
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+    switch (choice)
+    {
+       case 1:
+         system("pwd");
+         break;
+
+      case 2:
+        system("ls");
+        break;
+
+      case 3:
+      {
+        char directory[100];
+
+         printf("Enter directory path: ");
+         scanf("%s", directory);
+
+         if (chdir(directory) == -1)
+             perror("cd");
+         else
+             system("pwd");
+
+         break;
 }
-static void command(char *const args[])
+
+case 4:
 {
-    fflush(stdout);
-    pid_t pid = fork();
-    if (pid < 0) { perror("fork"); return; }
-    if (pid == 0) { execvp(args[0], args); perror(args[0]); _exit(127); }
-    int status;
-    if (waitpid(pid, &status, 0) < 0) perror("waitpid");
-    else if (!WIFEXITED(status) || WEXITSTATUS(status)) fputs("Command failed.\n", stderr);
+  char filename[100];
+  char content[400];
+
+    printf("Enter new file name: ");
+    scanf("%s", filename);
+
+    /* Create the file */
+    sprintf(command, "touch %s", filename);
+    system(command);
+
+    printf("File created successfully.\n");
+    getchar();
+
+    /* Enter file contents */
+    printf("Enter file contents: ");
+    fgets(content, sizeof(content), stdin);
+
+    content[strcspn(content, "\n")] = '\0';
+    sprintf(command, "echo \"%s\" > %s", content, filename);
+    system(command);
+
+    printf("Contents written to the file successfully.\n");
+
+    break;
 }
-int main(void)
+
+
+case 5:
 {
-    char choice[32], a[1024], b[1024], content[4096];
-    for (;;) {
-        puts("\n1. pwd\n2. ls\n3. cd\n4. Create file and contents\n5. cp\n6. mv\n7. cat\n8. rm\n9. echo\n10. Exit");
-        if (!line("Choice: ", choice, sizeof choice)) return 0;
-        char *end; errno = 0; long c = strtol(choice, &end, 10);
-        if (errno || end == choice || *end) { puts("Invalid choice."); continue; }
-        if (c == 10) return 0;
-        if (c == 1) { char *args[] = {"pwd", NULL}; command(args); }
-        else if (c == 2) { char *args[] = {"ls", NULL}; command(args); }
-        else if (c == 3) {
-            if (!line("Directory: ", a, sizeof a)) return 1;
-            if (chdir(a)) perror("chdir");
-            else { char *args[] = {"pwd", NULL}; command(args); }
-        } else if (c == 4) {
-            if (!line("Filename: ", a, sizeof a) || !line("Contents: ", content, sizeof content)) return 1;
-            FILE *f = fopen(a, "w");
-            if (!f) { perror("fopen"); continue; }
-            int failed = fprintf(f, "%s\n", content) < 0;
-            if (fclose(f)) failed = 1;
-            if (failed) fputs("Write failed.\n", stderr);
-            else puts("File written successfully.");
-        } else if (c == 5 || c == 6) {
-            if (!line("Source: ", a, sizeof a) || !line("Destination: ", b, sizeof b)) return 1;
-            char *args[] = {c == 5 ? "cp" : "mv", "--", a, b, NULL}; command(args);
-        } else if (c == 7 || c == 8) {
-            if (!line("Filename: ", a, sizeof a)) return 1;
-            char *args[] = {c == 7 ? "cat" : "rm", "--", a, NULL}; command(args);
-        } else if (c == 9) {
-            if (!line("Message: ", a, sizeof a)) return 1;
-            /* printf keeps messages beginning with - literal, like echo output. */
-            char *args[] = {"printf", "%s\n", a, NULL}; command(args);
-        } else puts("Invalid choice.");
+  char source[100], destination[100];
+  printf("Enter source file: ");
+  scanf("%s", source);
+  printf("Enter destination file: ");
+  scanf("%s", destination);
+  sprintf(command, "cp %s %s", source, destination);
+  system(command);
+  printf("File copied successfully.\n");
+  break;
+}
+case 6:
+{
+  char oldname[100], newname[100];
+    printf("Enter old file name: ");
+    scanf("%s", oldname);
+
+    printf("Enter new file name: ");
+    scanf("%s", newname);
+
+    sprintf(command, "mv %s %s", oldname, newname);
+    system(command);
+
+    printf("File moved/renamed successfully.\n");
+
+    break;
+}
+
+ case 7:
+ {
+   char filename[100];
+   printf("Enter file name: ");
+   scanf("%s", filename);
+   sprintf(command, "cat %s", filename);
+   system(command);
+   break;
+ }
+case 8:
+ {
+   char filename[100];
+
+    printf("Enter file name to remove: ");
+    scanf("%s", filename);
+
+    sprintf(command, "rm %s", filename);
+    system(command);
+
+    printf("File removed successfully.\n");
+
+    break;
+}
+
+case 9:
+{
+  char message[400];
+  getchar();
+  printf("Enter message: ");
+  fgets(message, sizeof(message), stdin);
+  message[strcspn(message, "\n")] = '\0';
+           sprintf(command, "echo \"%s\"", message);
+           system(command);
+           break;
+        }
+        case 10:
+          printf("Exiting program...\n");
+          exit(0);
+        default:
+          printf("Invalid choice!\n");
     }
+  }
+  return 0;
 }

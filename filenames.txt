@@ -4,7 +4,7 @@
 3sjf.c - Simulates non-preemptive Shortest Job First CPU scheduling and calculates waiting and turnaround times.
 3rr.c - Simulates Round Robin CPU scheduling with arrival times and a user-defined time quantum.
 4banker.c - Uses the Banker's safety algorithm to find a safe process execution sequence.
-5memory.c - Allocates memory with mmap, stores and displays input, releases it with munmap, and reports Linux memory usage.
+5memory.c - Allocates memory with mmap, stores and displays user input, and releases the memory with munmap.
 6fifo.c - Simulates First In First Out page replacement and counts page faults.
 6lru.c - Simulates Least Recently Used page replacement and counts page faults.
 6optimal.c - Simulates Optimal page replacement using future page references and counts page faults.

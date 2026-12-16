@@ -1,6 +1,5 @@
-/* Lab 4: banker. */
 #include <stdio.h>
-int main(void)
+int main()
 {
    // P0, P1, P2, P3, P4 are the Process names here
 

@@ -1,47 +1,65 @@
-/* Lab 3c: Round Robin. Arrival times may be unsorted; ties use input order. */
-#include <stdio.h>
-#include <limits.h>
-int main(void)
+#include<stdio.h>
+
+int main()
 {
-    int n, at[20], bt[20], rt[20], order[20], queue[20];
-    int quantum, front = 0, count = 0, next = 0, done = 0;
-    long long time = 0, waiting = 0, turnaround = 0;
-    printf("Enter number of processes (1..20): ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > 20) return 1;
-    for (int i = 0; i < n; ++i) {
-        printf("P%d arrival and burst time: ", i + 1);
-        if (scanf("%d%d", &at[i], &bt[i]) != 2 || at[i] < 0 || bt[i] < 1) return 1;
-        rt[i] = bt[i]; order[i] = i;
-    }
-    printf("Enter time quantum: ");
-    if (scanf("%d", &quantum) != 1 || quantum < 1) return 1;
-    for (int i = 1; i < n; ++i) {
-        int key = order[i], j = i;
-        while (j > 0 && at[order[j - 1]] > at[key]) {
-            order[j] = order[j - 1]; --j;
-        }
-        order[j] = key;
-    }
-    puts("Process\tTurnaround\tWaiting");
-    while (done < n) {
-        if (count == 0 && next < n && time < at[order[next]]) time = at[order[next]];
-        while (next < n && at[order[next]] <= time) {
-            queue[(front + count) % 20] = order[next++]; ++count;
-        }
-        int i = queue[front]; front = (front + 1) % 20; --count;
-        int slice = rt[i] < quantum ? rt[i] : quantum;
-        rt[i] -= slice; time += slice;
-        while (next < n && at[order[next]] <= time) {
-            queue[(front + count) % 20] = order[next++]; ++count;
-        }
-        if (rt[i]) { queue[(front + count) % 20] = i; ++count; }
-        else {
-            long long tat = time - at[i], wt = tat - bt[i];
-            printf("P%d\t%lld\t%lld\n", i + 1, tat, wt);
-            waiting += wt; turnaround += tat; ++done;
-        }
-    }
-    printf("Average Waiting Time = %.2f\nAverage Turnaround Time = %.2f\n",
-           (double)waiting / n, (double)turnaround / n);
-    return 0;
+
+ int cnt,j,n,t,remain,flag=0,tq;
+ int wt=0,tat=0,at[10],bt[10],rt[10];
+ printf("Enter Total Process:\t ");
+ scanf("%d",&n);
+ remain=n;
+ for(cnt=0;cnt<n;cnt++)
+ {
+   printf("Enter Arrival Time and Burst Time for Process Process Number %d :",cnt+1);
+   scanf("%d",&at[cnt]);
+   scanf("%d",&bt[cnt]);
+   rt[cnt]=bt[cnt];
+ }
+ printf("Enter Time Quantum:\t");
+ scanf("%d",&tq);
+ printf("\n\nProcess\t|Turnaround Time|Waiting Time\n\n");
+ for(t=at[0],cnt=0;remain!=0;)
+ {
+   if(rt[cnt]<=tq && rt[cnt]>0)
+   {
+     t+=rt[cnt];
+     rt[cnt]=0;
+     flag=1;
+   }
+   else if(rt[cnt]>0)
+   {
+     rt[cnt]-=tq;
+     t+=tq;
+   }
+   if(rt[cnt]==0 && flag==1)
+   {
+     remain--;
+     printf("P[%d]\t|\t%d\t|\t%d\n",cnt+1,t-at[cnt],t-at[cnt]-bt[cnt]);
+     wt+=t-at[cnt]-bt[cnt];
+     tat+=t-at[cnt];
+     flag=0;
+   }
+   if(remain > 0)
+   {
+     /* Find the next ready process; advance time when the CPU is idle. */
+     for(j=1;j<=n;j++)
+       if(rt[(cnt+j)%n]>0 && at[(cnt+j)%n]<=t)
+         break;
+     if(j<=n)
+       cnt=(cnt+j)%n;
+     else
+     {
+       int next=-1;
+       for(j=0;j<n;j++)
+         if(rt[j]>0 && (next==-1 || at[j]<at[next]))
+           next=j;
+       cnt=next;
+       t=at[cnt];
+     }
+   }
+ }
+ printf("\nAverage Waiting Time= %f\n",wt*1.0/n);
+ printf("Avg Turnaround Time = %f",tat*1.0/n);
+
+  return 0;
 }
