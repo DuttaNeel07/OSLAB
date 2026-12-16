@@ -31,7 +31,7 @@ int main()
 
      if((pageFaults <= frames) && (s == 0))
      {
-        temp[(pageFaults - 1) % frames] = incomingStream[m];
+        temp[m] = incomingStream[m];
      }
      else if(s == 0)
      {

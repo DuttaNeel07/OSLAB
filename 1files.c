@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 int main()
 {
    int choice;
@@ -39,10 +38,8 @@ int main()
          printf("Enter directory path: ");
          scanf("%s", directory);
 
-         if (chdir(directory) == -1)
-             perror("cd");
-         else
-             system("pwd");
+         sprintf(command, "cd %s && pwd", directory);
+         system(command);
 
          break;
 }

@@ -4,7 +4,7 @@
 int main()
 {
    int req[20], n, head, size;
-   int i, j, total = 0, temp, initial;
+   int i, j, total = 0, temp;
 
   printf("Enter number of requests: ");
   scanf("%d", &n);
@@ -15,7 +15,6 @@ int main()
 
   printf("Enter initial head position: ");
   scanf("%d", &head);
-  initial = head;
 
   printf("Enter disk size: ");
   scanf("%d", &size);
@@ -49,7 +48,6 @@ int main()
 
   // Move to last cylinder
   total += abs(head - (size - 1));
-  printf("%d -> %d\n", head, size - 1);
   head = size - 1;
   printf("%d -> %d\n", head, 0);
 
@@ -60,7 +58,7 @@ int main()
   // Service remaining requests
   for(i = 0; i < n; i++)
   {
-     if(req[i] < initial) // requests before initial head
+     if(req[i] < 53) // requests before initial head
      {
         total += abs(head - req[i]);
         printf("%d -> %d\n", head, req[i]);

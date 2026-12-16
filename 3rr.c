@@ -18,7 +18,7 @@ int main()
  printf("Enter Time Quantum:\t");
  scanf("%d",&tq);
  printf("\n\nProcess\t|Turnaround Time|Waiting Time\n\n");
- for(t=at[0],cnt=0;remain!=0;)
+ for(t=0,cnt=0;remain!=0;)
  {
    if(rt[cnt]<=tq && rt[cnt]>0)
    {
@@ -39,24 +39,12 @@ int main()
      tat+=t-at[cnt];
      flag=0;
    }
-   if(remain > 0)
-   {
-     /* Find the next ready process; advance time when the CPU is idle. */
-     for(j=1;j<=n;j++)
-       if(rt[(cnt+j)%n]>0 && at[(cnt+j)%n]<=t)
-         break;
-     if(j<=n)
-       cnt=(cnt+j)%n;
-     else
-     {
-       int next=-1;
-       for(j=0;j<n;j++)
-         if(rt[j]>0 && (next==-1 || at[j]<at[next]))
-           next=j;
-       cnt=next;
-       t=at[cnt];
-     }
-   }
+   if(cnt==n-1)
+     cnt=0;
+   else if(at[cnt+1]<=t)
+     cnt++;
+  else
+   cnt=0;
  }
  printf("\nAverage Waiting Time= %f\n",wt*1.0/n);
  printf("Avg Turnaround Time = %f",tat*1.0/n);
